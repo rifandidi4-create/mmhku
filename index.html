@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Mamah Tercinta, Shifa Fauziah — Pelukan Hangat & Cahaya Senja</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Caveat, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-espresso: #150c08;
+      --bg-twilight: #24130c;
+      --gold-warm: #f6c27a;
+      --rose-gold: #e8a87c;
+      --cream-paper: #fdf6ec;
+      --cream-shadow: #e6d3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-espresso);
+      color: #fdf6ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Ambient Golden Hour Background Glow */
+    .sunset-atmosphere {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 75% 18%, rgba(246, 194, 122, 0.22) 0%, rgba(232, 168, 124, 0.08) 32%, transparent 65%),
+        radial-gradient(circle at 20% 80%, rgba(190, 95, 65, 0.16) 0%, transparent 55%),
+        linear-gradient(165deg, #120906 0%, #23120b 48%, #180c07 100%);
+    }
+
+    /* Sunbeam Rays Overlay */
+    .sun-rays {
+      position: fixed;
+      top: -20%;
+      right: -15%;
+      width: 90vw;
+      height: 90vw;
+      max-width: 950px;
+      max-height: 950px;
+      background: conic-gradient(
+        from 200deg at 70% 30%,
+        transparent 0deg,
+        rgba(255, 214, 153, 0.06) 20deg,
+        transparent 45deg,
+        rgba(246, 185, 115, 0.08) 70deg,
+        transparent 105deg,
+        rgba(255, 224, 178, 0.05) 140deg,
+        transparent 180deg
+      );
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 1;
+      animation: rotateRays 45s linear infinite;
+    }
+
+    @keyframes rotateRays {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(8deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* Canvas Layers */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #foregroundPetalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* 3D Perspective Containers */
+    .perspective-stage {
+      perspective: 1300px;
+      transform-style: preserve-3d;
+    }
+
+    .card-3d {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: box-shadow 0.4s ease;
+    }
+
+    .layer-z-bg {
+      transform: translateZ(-25px) scale(1.04);
+    }
+
+    .layer-z-mid {
+      transform: translateZ(20px);
+    }
+
+    .layer-z-fg {
+      transform: translateZ(45px);
+    }
+
+    /* Cinematic Camera Motion Presets for Active Photo */
+    @keyframes camZoomIn {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.12) translate3d(0, -8px, 18px); }
+    }
+    @keyframes camPanRight {
+      0% { transform: scale(1.09) translate3d(-14px, 0, 10px); }
+      100% { transform: scale(1.09) translate3d(14px, -4px, 14px); }
+    }
+    @keyframes camTiltUp {
+      0% { transform: scale(1.1) translate3d(0, 12px, 8px); }
+      100% { transform: scale(1.1) translate3d(0, -12px, 16px); }
+    }
+    @keyframes camZoomOut {
+      0% { transform: scale(1.14) translate3d(6px, -6px, 20px); }
+      100% { transform: scale(1.02) translate3d(-4px, 4px, 5px); }
+    }
+
+    .motion-zoom-in { animation: camZoomIn 8.5s ease-in-out infinite alternate; }
+    .motion-pan-right { animation: camPanRight 8.5s ease-in-out infinite alternate; }
+    .motion-tilt-up { animation: camTiltUp 8.5s ease-in-out infinite alternate; }
+    .motion-zoom-out { animation: camZoomOut 8.5s ease-in-out infinite alternate; }
+
+    /* Warm Light Leak Transition Flash */
+    .light-leak-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 223, 173, 0.85), rgba(232, 145, 90, 0.45) 55%, transparent 85%);
+      mix-blend-mode: screen;
+      opacity: 0;
+      z-index: 25;
+      transition: opacity 0.65s ease-out;
+    }
+
+    .light-leak-flash.active {
+      opacity: 0.9;
+      transition: opacity 0.18s ease-in;
+    }
+
+    /* Vintage Cream Paper Styling */
+    .vintage-letter-paper {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(214, 186, 148, 0.45) 0%, transparent 50%),
+        linear-gradient(145deg, #fbf3e4 0%, #f3e4cb 52%, #ead5b5 100%);
+      color: #2f2017;
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.78),
+        0 0 40px rgba(246, 194, 122, 0.14),
+        inset 0 0 35px rgba(179, 141, 95, 0.25);
+      border: 1px solid rgba(255, 244, 224, 0.65);
+    }
+
+    /* Glassmorphic Warm Controls */
+    .glass-warm {
+      background: rgba(34, 19, 12, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(246, 194, 122, 0.24);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-golden {
+      background: linear-gradient(135deg, #f3be72 0%, #d98a5b 100%);
+      color: #1f1109;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(232, 152, 92, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .btn-golden:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(246, 194, 122, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .btn-golden:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Cinema Mode hides non-essential UI for clean recording/viewing */
+    body.cinema-mode .ui-chrome {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(-10px);
+    }
+
+    .ui-chrome {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #140b07;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #5c3a28;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8a583c;
+    }
+
+    /* Garden Canvas */
+    #gardenCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Atmospheric Layers -->
+  <div class="sunset-atmosphere"></div>
+  <div class="sun-rays"></div>
+  <canvas id="ambientCanvas"></canvas>
+  <canvas id="foregroundPetalsCanvas"></canvas>
+
+  <!-- Hidden File Inputs for Photos & Custom Music -->
+  <input type="file" id="bulkPhotoInput" accept="image/*" multiple class="hidden" />
+  <input type="file" id="singlePhotoInput" accept="image/*" class="hidden" />
+  <input type="file" id="customAudioInput" accept="audio/*" class="hidden" />
+  <audio id="customAudioPlayer" loop class="hidden"></audio>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+    <div class="glass-warm px-5 py-3 rounded-full text-amber-100 text-sm font-medium flex items-center gap-2.5 shadow-2xl border border-amber-300/30">
+      <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+      <span id="toastMessage">Pesan pemberitahuan</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. OPENING SCREEN (LAYAR PEMBUKA)
+  ========================================================== -->
+  <section id="openingScreen" class="fixed inset-0 z-40 flex items-center justify-center p-5 transition-all duration-1000 bg-[#140b07]/90 backdrop-blur-md">
+    <div class="max-w-xl w-full text-center relative z-10 space-y-7">
+      <!-- Glowing Golden Orb Emblem -->
+      <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-tr from-amber-500/25 via-rose-300/20 to-amber-200/40 border border-amber-200/30 flex items-center justify-center shadow-[0_0_50px_rgba(246,194,122,0.35)] animate-pulse">
+        <svg class="w-9 h-9 text-amber-200" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <div class="space-y-3">
+        <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-amber-300/80 font-medium">
+          Pelukan Hangat &amp; Cahaya Senja
+        </p>
+        <h1 class="font-serif-display text-4xl sm:text-5xl md:text-6xl font-semibold text-amber-50 leading-tight drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+          Untuk Mamah Tercinta,<br />
+          <span class="italic text-amber-200">Shifa Fauziah</span>
+        </h1>
+        <p class="text-amber-100/75 text-sm sm:text-base max-w-md mx-auto leading-relaxed pt-1">
+          Sebuah ruang kecil penuh cahaya, doa, dan kenangan yang kupersembahkan khusus untuk Mamah.
+        </p>
+      </div>
+
+      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="openGiftBtn" class="btn-golden px-8 py-4 rounded-full text-base sm:text-lg flex items-center gap-3 cursor-pointer">
+          <span>Buka Kenangan &amp; Surat</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs text-amber-200/50">
+        Disarankan menyalakan suara untuk alunan piano &amp; cahaya penuh
+      </p>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FLOATING TOP NAVIGATION & CONTROLS BAR
+  ========================================================== -->
+  <header id="topBar" class="ui-chrome fixed top-0 inset-x-0 z-30 px-3 sm:px-6 py-3 pointer-events-none">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Brand & Music Toggle -->
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button id="musicToggleBtn" class="glass-warm hover:bg-amber-900/40 text-amber-100 px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-medium flex items-center gap-2 transition cursor-pointer" title="Putar / Jeda Musik Piano">
+          <span id="musicBars" class="flex items-end gap-0.5 h-3.5">
+            <span class="w-0.5 bg-amber-300 h-2 rounded-full animate-bounce"></span>
+            <span class="w-0.5 bg-amber-300 h-3.5 rounded-full animate-pulse"></span>
+            <span class="w-0.5 bg-amber-300 h-1.5 rounded-full animate-bounce"></span>
+          </span>
+          <span id="musicLabel">Musik Menyala</span>
+        </button>
+
+        <button id="uploadSongBtn" class="glass-warm hover:bg-amber-900/40 text-amber-200/90 px-3 py-2.5 rounded-full text-xs font-medium hidden md:flex items-center gap-1.5 transition cursor-pointer" title="Ganti dengan lagu MP3 pilihanmu (misal: Bunda / Bertaut)">
+          <svg class="w-3.5 h-3.5 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+          </svg>
+          <span>Ganti Lagu</span>
+        </button>
+      </div>
+
+      <!-- Center: Section Anchor Links -->
+      <nav class="glass-warm rounded-full p-1 hidden sm:flex items-center gap-1 pointer-events-auto">
+        <a href="#storySection" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-amber-100 hover:bg-amber-200/15 transition">Galeri 3D</a>
+        <a href="#letterSection" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-amber-100 hover:bg-amber-200/15 transition">Surat Untuk Mamah</a>
+        <a href="#gardenSection" class="px-3.5 py-1.5 rounded-full text-xs font-medium text-amber-100 hover:bg-amber-200/15 transition">Taman Cahaya</a>
+      </nav>
+
+      <!-- Right: Bulk Photo Upload & Cinema Mode -->
+      <div class="flex items-center gap-2 pointer-events-auto">
+        <button id="bulkUploadBtn" class="btn-golden px-3.5 py-2.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Pasang 7 Foto Mamah</span>
+        </button>
+
+        <button id="cinemaToggleBtn" class="glass-warm hover:bg-amber-900/40 text-amber-100 p-2.5 rounded-full transition cursor-pointer" title="Mode Bioskop (Sembunyikan Tombol)">
+          <svg class="w-4 h-4 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Exit Cinema Mode Pill (Visible only when Cinema Mode is ON) -->
+  <button id="exitCinemaBtn" class="fixed top-4 right-4 z-50 glass-warm text-amber-200/80 hover:text-amber-100 px-3.5 py-2 rounded-full text-xs hidden items-center gap-1.5 cursor-pointer shadow-lg">
+    <span>Tampilkan Tombol</span>
+  </button>
+
+  <!-- =========================================================
+       MAIN CONTENT FLOW
+  ========================================================== -->
+  <main class="relative z-10">
+
+    <!-- =======================================================
+         2. CINEMATIC 3D STORY MODE (7-SCENE 3D GALLERY)
+    ======================================================== -->
+    <section id="storySection" class="min-h-screen flex flex-col justify-center items-center px-4 pt-20 pb-12 relative">
+      <div class="max-w-5xl w-full mx-auto flex flex-col items-center">
+
+        <!-- Scene Counter & Subtitle Header -->
+        <div class="text-center mb-5 sm:mb-7 space-y-1">
+          <span id="sceneBadge" class="inline-block px-3.5 py-1 rounded-full text-[11px] uppercase tracking-[0.22em] bg-amber-400/15 text-amber-200 border border-amber-300/25">
+            Adegan 1 dari 7 • Potret Anggun Mamah
+          </span>
+        </div>
+
+        <!-- 3D Interactive Stage -->
+        <div id="storyStage" class="perspective-stage w-full max-w-4xl mx-auto">
+          <div id="storyCard3D" class="card-3d relative rounded-3xl p-4 sm:p-7 glass-warm border border-amber-200/25 shadow-[0_30px_80px_rgba(0,0,0,0.75)]">
+
+            <!-- Warm Light Leak Transition Layer -->
+            <div id="lightLeakOverlay" class="light-leak-flash rounded-3xl"></div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center">
+
+              <!-- Left / Top: 3D Floating Portrait Frame -->
+              <div class="md:col-span-6 layer-z-mid">
+                <div id="photoFrameContainer" class="relative group aspect-[4/5] w-full max-w-[340px] mx-auto rounded-2xl overflow-hidden border-2 border-amber-200/40 shadow-[0_20px_50px_rgba(0,0,0,0.7)] bg-[#1f120b] cursor-pointer" title="Klik untuk mengganti foto adegan ini">
+                  <!-- Animated Photo Image -->
+                  <img id="scenePhotoImg" src="" alt="Kenangan Mamah Shifa Fauziah" class="w-full h-full object-cover motion-zoom-in transition-opacity duration-700" />
+
+                  <!-- Golden Hour Rim Lighting & Vignette -->
+                  <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#160b06]/85 via-transparent to-amber-200/15"></div>
+                  <div class="absolute inset-0 pointer-events-none ring-1 ring-inset ring-amber-100/25 rounded-2xl"></div>
+
+                  <!-- Caption & Quick Replace Hover/Tap Badge -->
+                  <div class="ui-chrome absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 bg-black/55 backdrop-blur-md px-3.5 py-2 rounded-xl border border-amber-200/20">
+                    <span id="photoCaptionLabel" class="text-xs text-amber-100/90 font-medium truncate">
+                      Foto 1 - Potret Anggun Mamah
+                    </span>
+                    <span class="text-[11px] text-amber-300 font-semibold shrink-0 flex items-center gap-1">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                      Ganti Foto
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right / Bottom: Floating 3D Handwritten Quote & Story Controls -->
+              <div class="md:col-span-6 layer-z-fg flex flex-col justify-between space-y-6 text-center md:text-left px-1 sm:px-2">
+                <div class="space-y-4">
+                  <div class="inline-flex items-center gap-2 text-amber-300/80 text-xs tracking-widest uppercase">
+                    <span class="w-6 h-[1px] bg-amber-300/50"></span>
+                    <span>Catatan Hati</span>
+                  </div>
+
+                  <blockquote id="sceneQuoteText" class="font-handwriting text-3xl sm:text-4xl lg:text-[42px] text-amber-50 leading-[1.32] drop-shadow-[0_4px_16px_rgba(0,0,0,0.65)] transition-all duration-500">
+                    “Untuk Mamah tercinta, Shifa Fauziah. Mamah, aku tidak pandai bicara soal perasaan. Makanya aku menulis ini.”
+                  </blockquote>
+                </div>
+
+                <!-- Scene Progress Bar -->
+                <div class="space-y-3 pt-2">
+                  <div class="w-full h-1 bg-amber-100/15 rounded-full overflow-hidden">
+                    <div id="sceneProgressBar" class="h-full bg-gradient-to-r from-amber-300 to-rose-300 w-0 transition-all duration-200"></div>
+                  </div>
+
+                  <!-- Playback Controls -->
+                  <div class="ui-chrome flex flex-wrap items-center justify-center md:justify-between gap-3 pt-1">
+                    <div class="flex items-center gap-2">
+                      <button id="prevSceneBtn" class="p-3 rounded-full bg-amber-100/10 hover:bg-amber-100/20 text-amber-100 border border-amber-200/20 transition cursor-pointer" title="Adegan Sebelumnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                      </button>
+
+                      <button id="playPauseSlideBtn" class="px-4 py-2.5 rounded-full bg-amber-300/20 hover:bg-amber-300/30 text-amber-100 border border-amber-300/30 text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+                        <span id="playPauseIcon">❚❚</span>
+                        <span id="playPauseText">Otomatis Jalan</span>
+                      </button>
+
+                      <button id="nextSceneBtn" class="p-3 rounded-full bg-amber-100/10 hover:bg-amber-100/20 text-amber-100 border border-amber-200/20 transition cursor-pointer" title="Adegan Berikutnya">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- 7 Scene Dots -->
+                    <div id="sceneDotsContainer" class="flex items-center gap-1.5"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Thumbnail Strip for Quick 7-Photo Management -->
+        <div class="ui-chrome mt-6 w-full max-w-3xl">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs text-amber-200/70">Susunan 7 Kenangan (Klik foto untuk mengganti atau melihat):</span>
+            <button id="mobileUploadSongBtn" class="text-xs text-amber-300 underline md:hidden cursor-pointer">+ Lagu MP3</button>
+          </div>
+          <div id="thumbnailStrip" class="grid grid-cols-7 gap-2 sm:gap-3"></div>
+        </div>
+
+        <!-- Scroll Cue to Full Letter -->
+        <a href="#letterSection" class="ui-chrome mt-8 inline-flex flex-col items-center text-amber-200/70 hover:text-amber-100 text-xs gap-1.5 transition">
+          <span>Baca Surat Lengkap untuk Mamah</span>
+          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         3. FULL VINTAGE 3D HANDWRITTEN LETTER SECTION
+    ======================================================== -->
+    <section id="letterSection" class="min-h-screen flex flex-col justify-center items-center px-4 py-20 relative">
+      <div class="max-w-2xl w-full mx-auto">
+        <div class="text-center mb-8 space-y-2">
+          <p class="text-xs uppercase tracking-[0.25em] text-amber-300/80">Dari Lubuk Hati Terdalam</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl text-amber-50 font-semibold">Surat Kecil untuk Mamah</h2>
+        </div>
+
+        <!-- 3D Tilting Vintage Letter Card -->
+        <div id="letterStage" class="perspective-stage">
+          <article id="letterCard3D" class="card-3d vintage-letter-paper relative rounded-2xl sm:rounded-3xl p-7 sm:p-12 md:p-14 overflow-hidden">
+
+            <!-- Decorative Rose Petals & Wax Seal Accent -->
+            <div class="absolute -top-3 right-8 w-14 h-14 rounded-full bg-gradient-to-br from-rose-700 to-rose-950 shadow-lg flex items-center justify-center border-2 border-rose-400/40 layer-z-fg" title="Segel Cinta">
+              <span class="font-serif-display italic text-amber-200 text-lg font-bold">SF</span>
+            </div>
+
+            <!-- Subtle Paper Lines & Corner Flourish -->
+            <div class="layer-z-mid font-handwriting text-2xl sm:text-[29px] leading-[1.62] text-[#2b1b12] space-y-5">
+              <p class="font-bold text-3xl sm:text-[34px] text-[#3d1e12]">
+                Untuk Mamah tercinta,<br />
+                Shifa Fauziah
+              </p>
+
+              <p>
+                Mamah, aku tidak pandai bicara soal perasaan. Makanya aku menulis ini.
+              </p>
+
+              <p>
+                Aku sering lupa bilang terima kasih, tapi aku tidak pernah lupa siapa yang paling dulu menungguku pulang.
+              </p>
+
+              <p>
+                Maaf untuk semua kali aku membantah dan membuat Mamah khawatir. Sekarang aku mengerti: itu semua karena Mamah sayang.
+              </p>
+
+              <p>
+                Kalau dunia sedang melelahkan, aku selalu ingat doa Mamah. Doa itu yang membuatku masih berdiri sampai hari ini.
+              </p>
+
+              <p>
+                Satu permintaanku: tetaplah sehat dan tetaplah di sini lama-lama. Biar aku punya waktu membalas, walau tidak akan pernah cukup.
+              </p>
+
+              <p class="font-semibold text-[#4a1c14]">
+                Aku sayang Mamah. Lebih dari yang bisa kutulis.
+              </p>
+
+              <div class="pt-4 text-right">
+                <span class="inline-block border-b border-[#5e3a24]/40 pb-1 px-3 text-3xl font-bold text-[#3d1e12]">
+                  Anakmu
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive CTA Button to Garden -->
+        <div class="mt-10 text-center">
+          <a href="#gardenSection" id="goToGardenBtn" class="btn-golden inline-flex items-center gap-3 px-8 py-4 rounded-full text-base sm:text-lg shadow-2xl">
+            <span>Lihat Taman untuk Mamah</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         4. INTERACTIVE "TAMAN CAHAYA UNTUK MAMAH" SECTION
+    ======================================================== -->
+    <section id="gardenSection" class="min-h-screen flex flex-col justify-center items-center px-4 py-16 relative">
+      <div class="max-w-5xl w-full mx-auto space-y-6">
+        <div class="text-center space-y-2 max-w-xl mx-auto">
+          <p class="text-xs uppercase tracking-[0.25em] text-amber-300/80">Taman Doa &amp; Kasih Sayang</p>
+          <h2 class="font-serif-display text-3xl sm:text-4xl text-amber-50 font-semibold">
+            Taman Cahaya untuk Mamah Shifa
+          </h2>
+          <p class="text-amber-100/75 text-sm sm:text-base">
+            Sentuh atau klik di mana saja di dalam taman senja ini untuk menumbuhkan bunga cahaya beserta doa untuk Mamah.
+          </p>
+        </div>
+
+        <!-- Interactive Blooming Canvas Container -->
+        <div class="relative w-full h-[460px] sm:h-[540px] rounded-3xl overflow-hidden border border-amber-200/30 shadow-[0_25px_70px_rgba(0,0,0,0.8)] bg-gradient-to-b from-[#1c0f0a] via-[#26130b] to-[#120805]">
+          <canvas id="gardenCanvas"></canvas>
+
+          <!-- Overlay Counter & Action Bar -->
+          <div class="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+            <div class="glass-warm px-4 py-2 rounded-full text-xs sm:text-sm text-amber-100 flex items-center gap-2">
+              <span class="text-amber-300">✿</span>
+              <span>Bunga Doa Mekar: <strong id="flowerCount" class="text-amber-300">5</strong></span>
+            </div>
+
+            <button id="bloomBurstBtn" class="pointer-events-auto glass-warm hover:bg-amber-500/25 text-amber-100 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-amber-300/30 transition cursor-pointer">
+              ✨ Mekarkan Banyak Bunga
+            </button>
+          </div>
+
+          <!-- Bottom Gentle Instruction -->
+          <div class="absolute bottom-4 inset-x-4 text-center pointer-events-none">
+            <span class="inline-block bg-black/45 backdrop-blur-md px-4 py-1.5 rounded-full text-xs text-amber-200/85 border border-amber-200/15">
+              Ketuk area taman untuk menanam bunga &amp; memunculkan doa
+            </span>
+          </div>
+        </div>
+
+        <!-- Footer Dedication -->
+        <footer class="text-center pt-6 pb-8 space-y-2 text-amber-200/60 text-xs sm:text-sm">
+          <p class="font-serif-display italic text-lg text-amber-100/90">
+            “Selamat Hari Ibu, Mamah Shifa Fauziah. Terima kasih telah menjadi rumah paling hangat.”
+          </p>
+          <p>Dibuat dengan penuh cinta oleh Anakmu</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DATA: 7 SCENES STORYBOARD + ARTISTIC GOLDEN HOUR SVG PLACEHOLDERS
+     * =========================================================================
+     */
+    function createArtisticPlaceholder(title, subtitle, hueShift = 0) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+          <defs>
+            <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b1d12"/>
+              <stop offset="50%" stop-color="#6e381e"/>
+              <stop offset="100%" stop-color="#241008"/>
+            </linearGradient>
+            <radialGradient id="sun" cx="65%" cy="28%" r="55%">
+              <stop offset="0%" stop-color="#ffe4b5" stop-opacity="0.85"/>
+              <stop offset="45%" stop-color="#f5a962" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#3b1d12" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="1000" fill="url(#bg)"/>
+          <rect width="800" height="1000" fill="url(#sun)"/>
+          <!-- Silhouette Heart & Warm Halo -->
+          <circle cx="400" cy="410" r="165" fill="none" stroke="#ffd89b" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 8"/>
+          <path d="M400 495 C400 495 280 415 280 340 C280 295 315 265 355 265 C380 265 395 280 400 292 C405 280 420 265 445 265 C485 265 520 295 520 340 C520 415 400 495 400 495 Z" fill="#ffd89b" fill-opacity="0.22" stroke="#ffe4b5" stroke-opacity="0.55" stroke-width="2.5"/>
+          <text x="400" y="620" text-anchor="middle" fill="#fff3de" font-family="Georgia, serif" font-size="34" font-weight="bold">${title}</text>
+          <text x="400" y="668" text-anchor="middle" fill="#f7cfa0" font-family="sans-serif" font-size="22" opacity="0.88">${subtitle}</text>
+          <rect x="240" y="725" width="320" height="54" rx="27" fill="#ffd89b" fill-opacity="0.18" stroke="#ffd89b" stroke-opacity="0.5"/>
+          <text x="400" y="759" text-anchor="middle" fill="#ffe8c2" font-family="sans-serif" font-size="19" font-weight="bold">Klik untuk Pilih Foto Asli</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const scenesData = [
+      {
+        id: 1,
+        badge: 'Adegan 1 dari 7 • Potret Anggun Mamah',
+        caption: 'Foto 1 - Potret Anggun Mamah',
+        quote: '“Untuk Mamah tercinta, Shifa Fauziah. Mamah, aku tidak pandai bicara soal perasaan. Makanya aku menulis ini.”',
+        motion: 'motion-zoom-in',
+        image: createArtisticPlaceholder('Potret Anggun Mamah', 'Foto Close-up Mamah Shifa')
+      },
+      {
+        id: 2,
+        badge: 'Adegan 2 dari 7 • Kasih Sederhana',
+        caption: 'Foto 2 - Kasih Sederhana Ayah & Mamah',
+        quote: '“Aku sering lupa bilang terima kasih, tapi aku tidak pernah lupa siapa yang paling dulu menungguku pulang.”',
+        motion: 'motion-pan-right',
+        image: createArtisticPlaceholder('Kasih Sederhana', 'Momen Hangat Ayah & Mamah')
+      },
+      {
+        id: 3,
+        badge: 'Adegan 3 dari 7 • Tawa & Keceriaan',
+        caption: 'Foto 3 - Tawa & Keceriaan Bersama',
+        quote: '“Maaf untuk semua kali aku membantah dan membuat Mamah khawatir.”',
+        motion: 'motion-tilt-up',
+        image: createArtisticPlaceholder('Tawa & Keceriaan', 'Momen Seru Bersama Keluarga')
+      },
+      {
+        id: 4,
+        badge: 'Adegan 4 dari 7 • Ketulusan Cinta',
+        caption: 'Foto 4 - Ketulusan Cinta',
+        quote: '“Sekarang aku mengerti: itu semua karena Mamah sayang.”',
+        motion: 'motion-zoom-out',
+        image: createArtisticPlaceholder('Ketulusan Cinta', 'Kebersamaan Penuh Kasih')
+      },
+      {
+        id: 5,
+        badge: 'Adegan 5 dari 7 • Doa Penguat',
+        caption: 'Foto 5 - Kejutan & Doa Penguat',
+        quote: '“Kalau dunia sedang melelahkan, aku selalu ingat doa Mamah. Doa itu yang membuatku masih berdiri sampai hari ini.”',
+        motion: 'motion-zoom-in',
+        image: createArtisticPlaceholder('Doa Penguat Hidup', 'Kejutan Manis untuk Mamah')
+      },
+      {
+        id: 6,
+        badge: 'Adegan 6 dari 7 • Kebahagiaan Keluarga',
+        caption: 'Foto 6 - Kebahagiaan Keluarga',
+        quote: '“Satu permintaanku: tetaplah sehat dan tetaplah di sini lama-lama. Biar aku punya waktu membalas, walau tidak akan pernah cukup.”',
+        motion: 'motion-pan-right',
+        image: createArtisticPlaceholder('Kebahagiaan Keluarga', 'Kue & Bunga untuk Mamah')
+      },
+      {
+        id: 7,
+        badge: 'Adegan 7 dari 7 • Pelukan Keluarga Lengkap',
+        caption: 'Foto 7 - Pelukan Keluarga Lengkap',
+        quote: '“Aku sayang Mamah. Lebih dari yang bisa kutulis. — Anakmu”',
+        motion: 'motion-zoom-out',
+        image: createArtisticPlaceholder('Pelukan Keluarga', 'Foto Lengkap Bersama Mamah')
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. TOAST HELPER (NO alert() OR confirm())
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 3400);
+    }
+
+    /**
+     * =========================================================================
+     * 3. ROMANTIC TO EMOTIONAL PIANO + STRING PAD SYNTHESIZER (WEB AUDIO API)
+     * =========================================================================
+     */
+    class EmotionalPianoEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.usingCustomAudio = false;
+        this.stepIndex = 0;
+        this.timer = null;
+
+        // Tender romantic-to-emotional progression in A minor / C major / F major / G
+        // Expressive arpeggios + poignant high melody notes
+        this.sequence = [
+          // Bar 1: Am9 (Tender opening)
+          { bass: 110.00, chord: [220.00, 261.63, 329.63, 493.88], melody: 659.25, dur: 1.5 }, // E5
+          { bass: null,   chord: [261.63, 329.63],                 melody: 587.33, dur: 0.75 }, // D5
+          { bass: null,   chord: [329.63, 493.88],                 melody: 523.25, dur: 0.75 }, // C5
+          // Bar 2: Fmaj7 (Warm nostalgia)
+          { bass: 87.31,  chord: [174.61, 220.00, 261.63, 329.63], melody: 493.88, dur: 1.5 }, // B4
+          { bass: null,   chord: [220.00, 261.63],                 melody: 523.25, dur: 1.5 }, // C5
+          // Bar 3: Cmaj7 (Hopeful embrace)
+          { bass: 130.81, chord: [196.00, 246.94, 329.63],         melody: 659.25, dur: 1.5 }, // E5
+          { bass: null,   chord: [246.94, 329.63],                 melody: 783.99, dur: 1.5 }, // G5
+          // Bar 4: Gsus4 -> G (Yearning transition)
+          { bass: 98.00,  chord: [196.00, 261.63, 293.66],         melody: 587.33, dur: 1.5 }, // D5
+          { bass: null,   chord: [196.00, 246.94, 293.66],         melody: 493.88, dur: 1.5 }, // B4
+          // Bar 5: Fmaj7 (Deep emotion swell)
+          { bass: 87.31,  chord: [174.61, 220.00, 261.63, 329.63], melody: 880.00, dur: 1.5 }, // A5 (Emotional peak)
+          { bass: null,   chord: [220.00, 329.63],                 melody: 783.99, dur: 0.75 }, // G5
+          { bass: null,   chord: [261.63, 329.63],                 melody: 659.25, dur: 0.75 }, // E5
+          // Bar 6: Em7 (Bittersweet ache)
+          { bass: 82.41,  chord: [164.81, 196.00, 246.94, 293.66], melody: 587.33, dur: 1.5 }, // D5
+          { bass: null,   chord: [196.00, 246.94],                 melody: 523.25, dur: 1.5 }, // C5
+          // Bar 7: Dm7 (Tearful gratitude)
+          { bass: 73.42,  chord: [146.83, 174.61, 220.00, 261.63], melody: 493.88, dur: 1.5 }, // B4
+          { bass: null,   chord: [174.61, 220.00],                 melody: 440.00, dur: 1.5 }, // A4
+          // Bar 8: Esus4 -> E7 (Resolves softly back to Am)
+          { bass: 82.41,  chord: [164.81, 220.00, 246.94],         melody: 440.00, dur: 1.5 }, // A4
+          { bass: null,   chord: [164.81, 207.65, 246.94],         melody: 415.30, dur: 1.5 }  // G#4
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioContext();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playPianoTone(freq, duration, volume = 0.14, isMelody = false) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        // Warm felt-piano timbre using triangle + soft sine overtone
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, now);
+
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        const subGain = this.ctx.createGain();
+        subGain.gain.setValueAtTime(isMelody ? 0.22 : 0.12, now);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(isMelody ? 1650 : 950, now);
+        filter.frequency.exponentialRampToValueAtTime(320, now + duration * 1.8);
+
+        // Soft hammer attack and long lush sustain
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(volume, now + (isMelody ? 0.045 : 0.09));
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration * 2.3);
+
+        osc1.connect(filter);
+        osc2.connect(subGain);
+        subGain.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + duration * 2.4);
+        osc2.stop(now + duration * 2.4);
+      }
+
+      playWarmPad(freqs, duration) {
+        if (!this.ctx || !this.isPlaying) return;
+        const now = this.ctx.currentTime;
+        freqs.forEach((f) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(520, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.032, now + 0.9);
+          gain.gain.exponentialRampToValueAtTime(0.0005, now + duration * 2.1);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + duration * 2.2);
+        });
+      }
+
+      scheduleNext() {
+        if (!this.isPlaying || this.usingCustomAudio) return;
+        const step = this.sequence[this.stepIndex % this.sequence.length];
+
+        if (step.bass) {
+          this.playPianoTone(step.bass, step.dur * 1.6, 0.13, false);
+          this.playWarmPad(step.chord, step.dur * 1.8);
+        }
+
+        // Gentle arpeggiated chord notes
+        step.chord.forEach((noteFreq, idx) => {
+          setTimeout(() => {
+            if (this.isPlaying && !this.usingCustomAudio) {
+              this.playPianoTone(noteFreq, step.dur * 1.2, 0.055, false);
+            }
+          }, idx * 140);
+        });
+
+        // Expressive top melody note
+        if (step.melody) {
+          this.playPianoTone(step.melody, step.dur * 1.35, 0.135, true);
+        }
+
+        this.stepIndex++;
+        this.timer = setTimeout(() => this.scheduleNext(), step.dur * 1000);
+      }
+
+      start() {
+        if (this.usingCustomAudio) {
+          const audioEl = document.getElementById('customAudioPlayer');
+          audioEl.play().catch(() => {});
+          this.isPlaying = true;
+          this.updateUI();
+          return;
+        }
+        this.init();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.scheduleNext();
+        this.updateUI();
+      }
+
+      stop() {
+        this.isPlaying = false;
+        clearTimeout(this.timer);
+        const audioEl = document.getElementById('customAudioPlayer');
+        if (!audioEl.paused) audioEl.pause();
+        this.updateUI();
+      }
+
+      toggle() {
+        if (this.isPlaying) {
+          this.stop();
+        } else {
+          this.start();
+        }
+      }
+
+      updateUI() {
+        const label = document.getElementById('musicLabel');
+        const bars = document.getElementById('musicBars');
+        if (this.isPlaying) {
+          label.textContent = this.usingCustomAudio ? 'Lagu Pilihan Aktif' : 'Piano Menyala';
+          bars.classList.remove('opacity-40');
+        } else {
+          label.textContent = 'Putar Musik';
+          bars.classList.add('opacity-40');
+        }
+      }
+    }
+
+    const pianoEngine = new EmotionalPianoEngine();
+
+    /**
+     * =========================================================================
+     * 4. 60FPS PARTICLE SYSTEM (GOLDEN BOKEH + 3D DRIFTING ROSE PETALS)
+     * =========================================================================
+     */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const ambientCtx = ambientCanvas.getContext('2d');
+    const fgCanvas = document.getElementById('foregroundPetalsCanvas');
+    const fgCtx = fgCanvas.getContext('2d');
+
+    let pointer = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5, vx: 0, vy: 0 };
+    let smoothPointer = { x: pointer.x, y: pointer.y };
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ambientCanvas.width = window.innerWidth * dpr;
+      ambientCanvas.height = window.innerHeight * dpr;
+      ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      fgCanvas.width = window.innerWidth * dpr;
+      fgCanvas.height = window.innerHeight * dpr;
+      fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
+
+    // Golden Bokeh Orbs
+    const bokehParticles = Array.from({ length: 42 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      radius: 2 + Math.random() * 14,
+      speedY: -0.15 - Math.random() * 0.35,
+      speedX: (Math.random() - 0.5) * 0.25,
+      alpha: 0.12 + Math.random() * 0.38,
+      pulseSpeed: 0.01 + Math.random() * 0.02,
+      phase: Math.random() * Math.PI * 2,
+      depth: 0.3 + Math.random() * 0.9
+    }));
+
+    // 3D Rose Petals
+    const rosePetals = Array.from({ length: 24 }, (_, i) => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: 7 + Math.random() * 11,
+      speedY: 0.45 + Math.random() * 0.75,
+      speedX: -0.35 + Math.random() * 0.7,
+      rotX: Math.random() * Math.PI * 2,
+      rotY: Math.random() * Math.PI * 2,
+      rotZ: Math.random() * Math.PI * 2,
+      dRotX: 0.015 + Math.random() * 0.025,
+      dRotY: 0.012 + Math.random() * 0.022,
+      dRotZ: (Math.random() - 0.5) * 0.02,
+      swayPhase: Math.random() * Math.PI * 2,
+      isForeground: i % 3 === 0,
+      hue: 342 + Math.random() * 18 // Warm rose-coral to soft pink
+    }));
+
+    function drawRosePetal(ctx, p, offsetX, offsetY) {
+      ctx.save();
+      ctx.translate(p.x + offsetX, p.y + offsetY);
+      ctx.rotate(p.rotZ);
+      // Simulate 3D tumbling via non-uniform scale
+      const scaleX = Math.max(0.25, Math.abs(Math.cos(p.rotY)));
+      const scaleY = Math.max(0.35, Math.abs(Math.cos(p.rotX)));
+      ctx.scale(scaleX, scaleY);
+
+      const grad = ctx.createRadialGradient(-p.size * 0.2, -p.size * 0.2, 1, 0, 0, p.size);
+      grad.addColorStop(0, `hsla(${p.hue}, 82%, 78%, ${p.isForeground ? 0.68 : 0.45})`);
+      grad.addColorStop(0.7, `hsla(${p.hue - 8}, 68%, 55%, ${p.isForeground ? 0.52 : 0.32})`);
+      grad.addColorStop(1, `hsla(${p.hue - 15}, 60%, 35%, 0)`);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(p.size * 0.95, -p.size * 0.65, p.size * 0.9, p.size * 0.65, 0, p.size);
+      ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.65, -p.size * 0.95, -p.size * 0.65, 0, -p.size);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function animateParticles() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      // Smooth pointer damping
+      smoothPointer.x += (pointer.x - smoothPointer.x) * 0.06;
+      smoothPointer.y += (pointer.y - smoothPointer.y) * 0.06;
+
+      const normX = (smoothPointer.x / w - 0.5) * 2;
+      const normY = (smoothPointer.y / h - 0.5) * 2;
+
+      ambientCtx.clearRect(0, 0, w, h);
+      fgCtx.clearRect(0, 0, w, h);
+
+      // Subtle interactive golden sun-glow following pointer
+      const sunGrad = ambientCtx.createRadialGradient(
+        smoothPointer.x, smoothPointer.y, 10,
+        smoothPointer.x, smoothPointer.y, Math.max(w, h) * 0.42
+      );
+      sunGrad.addColorStop(0, 'rgba(255, 214, 150, 0.09)');
+      sunGrad.addColorStop(0.5, 'rgba(232, 168, 124, 0.03)');
+      sunGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ambientCtx.fillStyle = sunGrad;
+      ambientCtx.fillRect(0, 0, w, h);
+
+      // Update & draw golden bokeh
+      for (const b of bokehParticles) {
+        b.x += b.speedX;
+        b.y += b.speedY;
+        b.phase += b.pulseSpeed;
+
+        if (b.y < -30) { b.y = h + 30; b.x = Math.random() * w; }
+        if (b.x < -30) b.x = w + 30;
+        if (b.x > w + 30) b.x = -30;
+
+        const px = b.x - normX * 24 * b.depth;
+        const py = b.y - normY * 24 * b.depth;
+        const currentAlpha = b.alpha * (0.65 + 0.35 * Math.sin(b.phase));
+
+        const g = ambientCtx.createRadialGradient(px, py, 0, px, py, b.radius);
+        g.addColorStop(0, `rgba(255, 232, 185, ${currentAlpha})`);
+        g.addColorStop(0.55, `rgba(246, 185, 110, ${currentAlpha * 0.45})`);
+        g.addColorStop(1, 'rgba(246, 185, 110, 0)');
+
+        ambientCtx.fillStyle = g;
+        ambientCtx.beginPath();
+        ambientCtx.arc(px, py, b.radius, 0, Math.PI * 2);
+        ambientCtx.fill();
+      }
+
+      // Update & draw 3D rose petals
+      for (const p of rosePetals) {
+        p.swayPhase += 0.02;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.swayPhase) * 0.45;
+        p.rotX += p.dRotX;
+        p.rotY += p.dRotY;
+        p.rotZ += p.dRotZ;
+
+        if (p.y > h + 25) {
+          p.y = -25;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -25) p.x = w + 25;
+        if (p.x > w + 25) p.x = -25;
+
+        const parallaxFactor = p.isForeground ? -42 : -16;
+        const targetCtx = p.isForeground ? fgCtx : ambientCtx;
+        drawRosePetal(targetCtx, p, normX * parallaxFactor, normY * parallaxFactor);
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    /**
+     * =========================================================================
+     * 5. TRUE 3D PARALLAX & PERSPECTIVE TILT FOR CARDS
+     * =========================================================================
+     */
+    function bind3DTilt(stageEl, cardEl, maxTilt = 7) {
+      let targetRX = 0, targetRY = 0;
+      let currRX = 0, currRY = 0;
+
+      function updateFromClientXY(clientX, clientY) {
+        const rect = stageEl.getBoundingClientRect();
+        const x = (clientX - rect.left) / rect.width - 0.5;
+        const y = (clientY - rect.top) / rect.height - 0.5;
+        targetRY = x * maxTilt * 2;
+        targetRX = -y * maxTilt * 2;
+      }
+
+      stageEl.addEventListener('mousemove', (e) => updateFromClientXY(e.clientX, e.clientY));
+      stageEl.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          updateFromClientXY(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      stageEl.addEventListener('mouseleave', () => {
+        targetRX = 0;
+        targetRY = 0;
+      });
+      stageEl.addEventListener('touchend', () => {
+        targetRX = 0;
+        targetRY = 0;
+      });
+
+      function renderTilt() {
+        currRX += (targetRX - currRX) * 0.08;
+        currRY += (targetRY - currRY) * 0.08;
+        cardEl.style.transform = `rotateX(${currRX.toFixed(2)}deg) rotateY(${currRY.toFixed(2)}deg)`;
+        requestAnimationFrame(renderTilt);
+      }
+      renderTilt();
+    }
+
+    bind3DTilt(document.getElementById('storyStage'), document.getElementById('storyCard3D'), 6.5);
+    bind3DTilt(document.getElementById('letterStage'), document.getElementById('letterCard3D'), 5.5);
+
+    /**
+     * =========================================================================
+     * 6. 7-SCENE CINEMATIC STORY CONTROLLER & PHOTO UPLOADER
+     * =========================================================================
+     */
+    let currentSceneIdx = 0;
+    let isAutoPlaying = true;
+    let slideElapsed = 0;
+    const SLIDE_DURATION = 7800; // 7.8 seconds per scene
+    let lastFrameTime = performance.now();
+    let replacingSceneIdx = 0;
+
+    const sceneBadge = document.getElementById('sceneBadge');
+    const scenePhotoImg = document.getElementById('scenePhotoImg');
+    const photoCaptionLabel = document.getElementById('photoCaptionLabel');
+    const sceneQuoteText = document.getElementById('sceneQuoteText');
+    const lightLeakOverlay = document.getElementById('lightLeakOverlay');
+    const sceneProgressBar = document.getElementById('sceneProgressBar');
+    const sceneDotsContainer = document.getElementById('sceneDotsContainer');
+    const thumbnailStrip = document.getElementById('thumbnailStrip');
+
+    function renderDotsAndThumbnails() {
+      sceneDotsContainer.innerHTML = '';
+      thumbnailStrip.innerHTML = '';
+
+      scenesData.forEach((scene, idx) => {
+        // Dot
+        const dot = document.createElement('button');
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${
+          idx === currentSceneIdx ? 'w-6 bg-amber-300' : 'w-2 bg-amber-100/30 hover:bg-amber-100/60'
+        }`;
+        dot.setAttribute('aria-label', `Adegan ${idx + 1}`);
+        dot.addEventListener('click', () => goToScene(idx, true));
+        sceneDotsContainer.appendChild(dot);
+
+        // Thumbnail card
+        const thumb = document.createElement('button');
+        thumb.className = `group relative aspect-square rounded-xl overflow-hidden border transition-all cursor-pointer ${
+          idx === currentSceneIdx
+            ? 'border-amber-300 ring-2 ring-amber-300/40 scale-105'
+            : 'border-amber-200/20 opacity-65 hover:opacity-100'
+        }`;
+        thumb.innerHTML = `
+          <img src="${scene.image}" alt="Foto ${idx + 1}" class="w-full h-full object-cover" />
+          <span class="absolute bottom-0.5 right-1 text-[10px] font-bold text-white drop-shadow">${idx + 1}</span>
+        `;
+        thumb.title = `${scene.caption} (Klik untuk melihat)`;
+        thumb.addEventListener('click', () => goToScene(idx, true));
+        thumbnailStrip.appendChild(thumb);
+      });
+    }
+
+    function goToScene(idx, triggerFlash = true) {
+      currentSceneIdx = (idx + scenesData.length) % scenesData.length;
+      slideElapsed = 0;
+      const scene = scenesData[currentSceneIdx];
+
+      if (triggerFlash) {
+        lightLeakOverlay.classList.add('active');
+        setTimeout(() => lightLeakOverlay.classList.remove('active'), 260);
+      }
+
+      sceneQuoteText.style.opacity = '0';
+      sceneQuoteText.style.transform = 'translateY(8px)';
+
+      setTimeout(() => {
+        sceneBadge.textContent = scene.badge;
+        photoCaptionLabel.textContent = scene.caption;
+        sceneQuoteText.textContent = scene.quote;
+
+        // Apply 3D camera motion preset
+        scenePhotoImg.className = `w-full h-full object-cover ${scene.motion} transition-opacity duration-700`;
+        scenePhotoImg.src = scene.image;
+
+        sceneQuoteText.style.opacity = '1';
+        sceneQuoteText.style.transform = 'translateY(0)';
+        renderDotsAndThumbnails();
+      }, 180);
+    }
+
+    function updateSlideshowLoop(now) {
+      const dt = now - lastFrameTime;
+      lastFrameTime = now;
+
+      if (isAutoPlaying) {
+        slideElapsed += dt;
+        const pct = Math.min(100, (slideElapsed / SLIDE_DURATION) * 100);
+        sceneProgressBar.style.width = `${pct}%`;
+
+        if (slideElapsed >= SLIDE_DURATION) {
+          goToScene(currentSceneIdx + 1, true);
+        }
+      }
+      requestAnimationFrame(updateSlideshowLoop);
+    }
+
+    // Initialize first scene
+    goToScene(0, false);
+    requestAnimationFrame(updateSlideshowLoop);
+
+    // Controls Event Listeners
+    document.getElementById('prevSceneBtn').addEventListener('click', () => goToScene(currentSceneIdx - 1, true));
+    document.getElementById('nextSceneBtn').addEventListener('click', () => goToScene(currentSceneIdx + 1, true));
+
+    document.getElementById('playPauseSlideBtn').addEventListener('click', () => {
+      isAutoPlaying = !isAutoPlaying;
+      document.getElementById('playPauseIcon').textContent = isAutoPlaying ? '❚❚' : '▶';
+      document.getElementById('playPauseText').textContent = isAutoPlaying ? 'Otomatis Jalan' : 'Dijeda';
+    });
+
+    // Single Photo Replacement on Frame Click
+    const singlePhotoInput = document.getElementById('singlePhotoInput');
+    document.getElementById('photoFrameContainer').addEventListener('click', () => {
+      replacingSceneIdx = currentSceneIdx;
+      singlePhotoInput.click();
+    });
+
+    singlePhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      scenesData[replacingSceneIdx].image = url;
+      goToScene(replacingSceneIdx, true);
+      showToast(`Foto Adegan ${replacingSceneIdx + 1} berhasil dipasang!`);
+      singlePhotoInput.value = '';
+    });
+
+    // Bulk Upload (Up to 7 Photos at once)
+    const bulkPhotoInput = document.getElementById('bulkPhotoInput');
+    document.getElementById('bulkUploadBtn').addEventListener('click', () => bulkPhotoInput.click());
+
+    bulkPhotoInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 7);
+      if (files.length === 0) return;
+
+      files.forEach((file, i) => {
+        scenesData[i].image = URL.createObjectURL(file);
+      });
+
+      goToScene(0, true);
+      showToast(`${files.length} foto Mamah berhasil dimasukkan ke galeri 3D!`);
+      bulkPhotoInput.value = '';
+    });
+
+    // Custom MP3 Audio Upload
+    const customAudioInput = document.getElementById('customAudioInput');
+    const customAudioPlayer = document.getElementById('customAudioPlayer');
+    document.getElementById('uploadSongBtn').addEventListener('click', () => customAudioInput.click());
+    document.getElementById('mobileUploadSongBtn').addEventListener('click', () => customAudioInput.click());
+
+    customAudioInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      pianoEngine.stop();
+      pianoEngine.usingCustomAudio = true;
+      customAudioPlayer.src = URL.createObjectURL(file);
+      pianoEngine.start();
+      showToast(`Memutar lagu: ${file.name}`);
+    });
+
+    // Opening Screen Transition
+    document.getElementById('openGiftBtn').addEventListener('click', () => {
+      const opening = document.getElementById('openingScreen');
+      opening.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+      setTimeout(() => opening.remove(), 1000);
+      pianoEngine.start();
+      showToast('Selamat Hari Ibu, Mamah Shifa Fauziah ♥');
+    });
+
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      pianoEngine.toggle();
+    });
+
+    // Cinema Mode Toggle (Clean Screen for Recording)
+    const cinemaToggleBtn = document.getElementById('cinemaToggleBtn');
+    const exitCinemaBtn = document.getElementById('exitCinemaBtn');
+    cinemaToggleBtn.addEventListener('click', () => {
+      document.body.classList.add('cinema-mode');
+      exitCinemaBtn.classList.remove('hidden');
+      exitCinemaBtn.classList.add('flex');
+    });
+    exitCinemaBtn.addEventListener('click', () => {
+      document.body.classList.remove('cinema-mode');
+      exitCinemaBtn.classList.add('hidden');
+      exitCinemaBtn.classList.remove('flex');
+    });
+
+    /**
+     * =========================================================================
+     * 7. INTERACTIVE "TAMAN CAHAYA UNTUK MAMAH" (BLOOMING 3D-STYLE FLOWERS)
+     * =========================================================================
+     */
+    const gardenCanvas = document.getElementById('gardenCanvas');
+    const gardenCtx = gardenCanvas.getContext('2d');
+    const flowerCountEl = document.getElementById('flowerCount');
+
+    const prayersList = [
+      'Sehat selalu ya, Mah ♥',
+      'Panjang umur, Mamah Shifa',
+      'Bahagia dunia akhirat',
+      'Doa Mamah kekuatanku',
+      'Terima kasih atas segalanya',
+      'Aku sayang Mamah selalu',
+      'Semoga Mamah selalu tersenyum',
+      'Surga di telapak kaki Mamah'
+    ];
+
+    let flowers = [];
+    let floatingNotes = [];
+
+    function resizeGardenCanvas() {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      gardenCanvas.width = rect.width * dpr;
+      gardenCanvas.height = rect.height * dpr;
+      gardenCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeGardenCanvas);
+    resizeGardenCanvas();
+
+    function plantFlower(x, y, showNote = true) {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      const clampedY = Math.max(rect.height * 0.25, Math.min(rect.height * 0.92, y));
+      const palettes = [
+        { petal: '#ff9ebb', core: '#ffe082', glow: 'rgba(255, 158, 187, 0.45)' },
+        { petal: '#ffd180', core: '#fff8e1', glow: 'rgba(255, 209, 128, 0.45)' },
+        { petal: '#f48fb1', core: '#ffd54f', glow: 'rgba(244, 143, 177, 0.45)' },
+        { petal: '#ffab91', core: '#fff59d', glow: 'rgba(255, 171, 145, 0.45)' }
+      ];
+      const palette = palettes[Math.floor(Math.random() * palettes.length)];
+
+      flowers.push({
+        x,
+        targetY: clampedY,
+        baseY: rect.height + 10,
+        growth: 0,
+        bloom: 0,
+        maxRadius: 18 + Math.random() * 14,
+        petals: 6 + Math.floor(Math.random() * 3),
+        swayOffset: Math.random() * Math.PI * 2,
+        palette
+      });
+
+      if (showNote) {
+        const text = prayersList[flowers.length % prayersList.length];
+        floatingNotes.push({
+          x,
+          y: clampedY - 25,
+          text,
+          alpha: 1,
+          vy: -0.65
+        });
+      }
+
+      flowerCountEl.textContent = flowers.length;
+    }
+
+    // Seed initial 5 glowing flowers
+    setTimeout(() => {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        plantFlower(
+          rect.width * (0.18 + i * 0.16),
+          rect.height * (0.55 + (i % 2) * 0.12),
+          false
+        );
+      }
+    }, 300);
+
+    gardenCanvas.addEventListener('click', (e) => {
+      const rect = gardenCanvas.getBoundingClientRect();
+      plantFlower(e.clientX - rect.left, e.clientY - rect.top, true);
+    });
+
+    document.getElementById('bloomBurstBtn').addEventListener('click', () => {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      for (let i = 0; i < 7; i++) {
+        setTimeout(() => {
+          plantFlower(
+            40 + Math.random() * (rect.width - 80),
+            rect.height * 0.35 + Math.random() * (rect.height * 0.5),
+            i % 2 === 0
+          );
+        }, i * 110);
+      }
+    });
+
+    function animateGarden(time) {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      gardenCtx.clearRect(0, 0, w, h);
+
+      // Warm twilight horizon glow inside garden
+      const horizon = gardenCtx.createRadialGradient(w * 0.5, h * 0.25, 15, w * 0.5, h * 0.35, w * 0.65);
+      horizon.addColorStop(0, 'rgba(255, 212, 145, 0.22)');
+      horizon.addColorStop(0.55, 'rgba(217, 128, 78, 0.08)');
+      horizon.addColorStop(1, 'rgba(18, 8, 5, 0)');
+      gardenCtx.fillStyle = horizon;
+      gardenCtx.fillRect(0, 0, w, h);
+
+      // Draw each luminous flower
+      for (const f of flowers) {
+        if (f.growth < 1) f.growth = Math.min(1, f.growth + 0.025);
+        if (f.growth > 0.75 && f.bloom < 1) f.bloom = Math.min(1, f.bloom + 0.03);
+
+        const sway = Math.sin(time * 0.0018 + f.swayOffset) * 7 * f.growth;
+        const currTopY = f.baseY + (f.targetY - f.baseY) * (1 - Math.pow(1 - f.growth, 3));
+        const headX = f.x + sway;
+
+        // Stem
+        gardenCtx.strokeStyle = 'rgba(138, 179, 118, 0.65)';
+        gardenCtx.lineWidth = 2.4;
+        gardenCtx.beginPath();
+        gardenCtx.moveTo(f.x, f.baseY);
+        gardenCtx.quadraticCurveTo(f.x + sway * 0.4, (f.baseY + currTopY) * 0.5, headX, currTopY);
+        gardenCtx.stroke();
+
+        // Blossom head
+        if (f.bloom > 0.01) {
+          const r = f.maxRadius * (1 - Math.pow(1 - f.bloom, 3));
+
+          // Soft ambient aura
+          const aura = gardenCtx.createRadialGradient(headX, currTopY, 2, headX, currTopY, r * 2.3);
+          aura.addColorStop(0, f.palette.glow);
+          aura.addColorStop(1, 'rgba(0,0,0,0)');
+          gardenCtx.fillStyle = aura;
+          gardenCtx.beginPath();
+          gardenCtx.arc(headX, currTopY, r * 2.3, 0, Math.PI * 2);
+          gardenCtx.fill();
+
+          // Petals
+          gardenCtx.save();
+          gardenCtx.translate(headX, currTopY);
+          gardenCtx.rotate(sway * 0.03);
+          for (let p = 0; p < f.petals; p++) {
+            const angle = (p / f.petals) * Math.PI * 2;
+            gardenCtx.save();
+            gardenCtx.rotate(angle);
+            gardenCtx.fillStyle = f.palette.petal;
+            gardenCtx.beginPath();
+            gardenCtx.ellipse(0, -r * 0.58, r * 0.36, r * 0.62, 0, 0, Math.PI * 2);
+            gardenCtx.fill();
+            gardenCtx.restore();
+          }
+
+          // Glowing golden stamen core
+          gardenCtx.fillStyle = f.palette.core;
+          gardenCtx.beginPath();
+          gardenCtx.arc(0, 0, r * 0.28, 0, Math.PI * 2);
+          gardenCtx.fill();
+          gardenCtx.restore();
+        }
+      }
+
+      // Floating prayer notes
+      for (let i = floatingNotes.length - 1; i >= 0; i--) {
+        const note = floatingNotes[i];
+        note.y += note.vy;
+        note.alpha -= 0.0065;
+
+        if (note.alpha <= 0) {
+          floatingNotes.splice(i, 1);
+          continue;
+        }
+
+        gardenCtx.save();
+        gardenCtx.font = '600 21px "Caveat", cursive';
+        gardenCtx.textAlign = 'center';
+        gardenCtx.fillStyle = `rgba(255, 239, 209, ${note.alpha})`;
+        gardenCtx.shadowColor = 'rgba(0, 0, 0, 0.8)';
+        gardenCtx.shadowBlur = 8;
+        gardenCtx.fillText(note.text, note.x, note.y);
+        gardenCtx.restore();
+      }
+
+      requestAnimationFrame(animateGarden);
+    }
+
+    // Track pointer globally for smooth 3D atmosphere
+    window.addEventListener('mousemove', (e) => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+    });
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        pointer.x = e.touches[0].clientX;
+        pointer.y = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    window.onload = () => {
+      animateParticles();
+      requestAnimationFrame(animateGarden);
+    };
+  </script>
+</body>
+</html>
